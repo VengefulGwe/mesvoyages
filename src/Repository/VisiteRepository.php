@@ -53,6 +53,22 @@ class VisiteRepository extends ServiceEntityRepository
                 ->getQuery()
                 ->getResult();
         }
+        if($champ == "environnements"){
+            if($valeur == ""){
+                return $this->createQueryBuilder('v')
+                    ->orderBy('v.ville', 'ASC')
+                    ->getQuery()
+                    ->getResult();
+            }else{
+            return $this->createQueryBuilder('v')
+                ->join('v.environnements', 'e')
+                ->where('e.nom=:valeur')
+                ->setParameter('valeur', $valeur)
+                ->orderBy('v.ville', 'ASC')
+                ->getQuery()
+                ->getResult();
+            }
+        }
     }
     
     /**

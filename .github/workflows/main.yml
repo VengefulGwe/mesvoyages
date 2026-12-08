@@ -12,6 +12,6 @@ jobs:
       uses: SamKirkland/FTP-Deploy-Action@4.3.0
       with:
         server: gwemesvoyages.atwebpages.com
-        server-dir: /home/www/
+        server-dir: /gwemesvoyages.atwebpages.com/mesvoyages/
         username: 4806869_vengeful
         password: ${{ secrets.ftp_password }}
